@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electi - preliminary engineering tool</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<div class="notice">Preliminary engineering estimates only. Linear static analysis of one
+solid, one material. Never a statement that a part is safe. A qualified engineer must
+review before any real use.</div>
+<h1>Electi</h1>
+<p class="tag">From an idea to materials, a parametric model, simulation and a
+highlighted 3D report.</p>
+
+<section id="screen-idea">
+  <h2>1. Your idea</h2>
+  <textarea id="ideaText" rows="3" placeholder="For example: an L-bracket to hold a 500 N camera shelf, vertical arm 80 mm, horizontal arm 100 mm, 40 mm wide, 6 mm thick, two 6 mm holes on the back face..."></textarea>
+  <div class="row">
+    <button id="sendIdea" type="button">Send idea</button>
+    <span id="ideaError" class="error"></span>
+  </div>
+  <div id="questions" class="hidden"></div>
+  <div id="formFallback" class="hidden">
+    <h3>Structured form</h3>
+    <p class="hint">Paste JSON answers (the LLM is unavailable; this form posts the same
+    fields directly). Confirm goes live once no question is left.</p>
+    <textarea id="formJson" rows="8" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="formJsonSend" type="button">Send form answers</button>
+      <span id="formError" class="error"></span>
+    </div>
+  </div>
+  <div class="row">
+    <button id="confirmSim" type="button" disabled>Confirm and simulate</button>
+    <button id="useForm" type="button" class="ghost hidden">Use the structured form</button>
+  </div>
+</section>
+
+<section id="screen-progress" class="hidden">
+  <h2>2. Working</h2>
+  <p id="progressText">Waiting for the solver...</p>
+  <ul id="stageList" class="stages"></ul>
+</section>
+
+<section id="screen-result" class="hidden">
+  <h2>3. Materials &amp; checks</h2>
+  <p id="materialText" class="mat"></p>
+  <div id="checksTable"></div>
+
+  <h2>4. Result</h2>
+  <p id="verdict"></p>
+  <div class="canvas-wrap">
+    <canvas id="canvas"></canvas>
+    <div id="legend" class="legend hidden"></div>
+  </div>
+  <div class="row controls">
+    <label>View
+      <select id="viewSel">
+        <option value="iso">Iso</option>
+        <option value="top">Top</option>
+        <option value="front">Front</option>
+      </select>
+    </label>
+    <button id="resetView" type="button">Reset view</button>
+    <label>Explode <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <label><input id="stressToggle" type="checkbox" checked> Stress colours</label>
+  </div>
+  <div id="partinfo" class="partinfo hidden"></div>
+
+  <h2>5. Report</h2>
+  <iframe id="reportFrame" class="hidden"></iframe>
+</section>
+
+<section id="screen-error" class="hidden">
+  <h2>Job failed</h2>
+  <p id="errorText"></p>
+</section>
+
+<script src="/viewer.js"></script>
+</body>
+</html>
