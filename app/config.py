@@ -12,12 +12,26 @@ SAFETY_FACTOR = 2.0        # PROPOSED
 CONVERGENCE_TOL = 0.05     # PROPOSED
 MESH_SIZES_MM = (8, 5, 3)  # PROPOSED, adapt to thickness
 L_BRACKET_MESH_FRACTIONS = (0.75, 0.5, 0.33)  # PROPOSED, fraction of plate thickness
+WISHBONE_MESH_FRACTIONS = (2.0, 1.2, 0.8)  # PROPOSED, fraction of tube wall thickness
+WISHBONE_SLEEVE_LEN_MM = 20.0  # PROPOSED, pivot sleeve length along its axis
+WISHBONE_TAB_LEN_MM = 30.0  # PROPOSED, spring tab protrusion above the spring mount
+WISHBONE_TAB_REACH_MM = 90.0  # PROPOSED, total tab length so it fuses with the tubes
+WISHBONE_LEG_SOLID_ROOT_MM = 18.0  # PROPOSED, solid leg end so it fuses cleanly with the sleeve
+# coordinates may be zero or negative (positions on the frame); sizes may not
+WISHBONE_COORDINATE_KEYS = frozenset(
+    {
+        "pivot_front_x_mm", "pivot_front_y_mm", "pivot_rear_x_mm", "pivot_rear_y_mm",
+        "ball_joint_x_mm", "ball_joint_y_mm",
+        "spring_mount_x_mm", "spring_mount_y_mm", "spring_mount_z_mm",
+        "spring_axis_dx", "spring_axis_dy", "spring_axis_dz",
+    }
+)
 SOLVER_TIMEOUT_S = 300
 
 MAX_MATERIALS_TRIED = 3
 MAX_QUESTIONS_PER_TURN = 3
 
-SUPPORTED_PART_TYPES = ("beam_benchmark", "l_bracket")  # lower_wishbone after checkpoints 6-7
+SUPPORTED_PART_TYPES = ("beam_benchmark", "l_bracket", "lower_wishbone")
 KNOWN_DIMENSION_KEYS = (
     "arm_len_v_mm", "arm_len_h_mm", "width_mm", "thickness_mm",
     "thickness_min_mm", "thickness_max_mm", "load_x_mm", "load_z_mm",
@@ -26,13 +40,14 @@ KNOWN_DIMENSION_KEYS = (
     "ball_joint_x_mm", "ball_joint_y_mm", "ball_joint_z_mm",
     "spring_mount_x_mm", "spring_mount_y_mm", "spring_mount_z_mm",
     "spring_axis_dx", "spring_axis_dy", "spring_axis_dz",
+    "tube_od_mm", "tube_wall_mm", "spring_force_n",
 )
 GRAVITY_MS2 = 9.80665
 KNOWN_HARD_FILTERS = frozenset(
     {"temperature", "mass", "price", "availability", "currency", "durability"}
 )
 MAX_INPUT_CHARS = 5000        # PROPOSED, idea and answer text size limit
-RATE_LIMIT_REQUESTS = 60      # PROPOSED, per window per client IP
+RATE_LIMIT_REQUESTS = 240     # PROPOSED, per window per client IP; tuned for the 2 s UI poll
 RATE_LIMIT_WINDOW_S = 60      # PROPOSED
 FILE_SUFFIXES = (".json", ".step", ".frd", ".inp", ".dat", ".sta", ".cvg", ".glb", ".md")
 

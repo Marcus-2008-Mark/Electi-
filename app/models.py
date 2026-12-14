@@ -120,6 +120,7 @@ class Mesh:
     elements: list[tuple[int, ...]]
     node_sets: dict[str, list[int]]
     size_mm: float
+    load_node_area_mm2: dict[int, float] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
