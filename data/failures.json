@@ -1,0 +1,86 @@
+[
+  {
+    "id": "liberty_ship_cold_weld_fracture",
+    "material_id": "fe_1020_cd",
+    "condition": "low_temperature_welded_joint_brittle_fracture",
+    "what_happened": "World War II Liberty ships split in two without warning; brittle fractures started at welded joints in cold seas because the mild steel had low notch toughness at low temperature.",
+    "consequence": "sudden brittle split at welded joints under cold and impact loading, with no visible warning before failure",
+    "trigger": {"type": "temp_below_c", "value": 0.0},
+    "source": {
+      "title": "Failure Knowledge Database (Japan), case CB-1011020: brittle fractures of the Liberty ships",
+      "reference": "https://www.shippai.org/fkd/en/cfen/CB1011020.html",
+      "checked_on": "2026-12-12"
+    }
+  },
+  {
+    "id": "steel_hydrogen_embrittlement",
+    "material_id": "fe_4130",
+    "condition": "hydrogen_embrittlement_plating_or_welded_haz",
+    "what_happened": "Hydrogen embrittlement causes loss of ductility and strength in transformable (high-hardness) steels, notably in plated parts and in the heat-affected zone of welded joints.",
+    "consequence": "delayed cracking at loads well below the nominal strength of the alloy; verify plating/baking practice and post-weld heat treatment",
+    "trigger": {"type": "always_review"},
+    "source": {
+      "title": "Brahimi S. et al., 'Hydrogen embrittlement of high hardness steels: HAZ of welded joints and plated parts', 2017",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5468724",
+      "checked_on": "2026-12-12"
+    }
+  },
+  {
+    "id": "al_6061_thermal_strength_loss",
+    "material_id": "al_6061_t6",
+    "condition": "heat_elevated_temperature",
+    "what_happened": "For AA6061 in T6/T651 condition, strength loss begins above 150 C and worsens with exposure time; above 200 C the weakening is substantial, is accompanied by gain in ductility, and most of the strength reduction is permanent (Mg2Si precipitate coarsening); creep and stress relaxation appear under the same heating.",
+    "consequence": "permanent strength reduction of heated zones; parts that will run hot must not rely on the room-temperature T6 yield value",
+    "trigger": {"type": "temp_above_c", "value": 150.0},
+    "source": {
+      "title": "Czerwinski F., Materials 2020, 13, 3441 (AA6061 T6/T651 elevated-temperature behaviour, Section 2, Figure 2b)",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7435424 (doi 10.3390/ma13153441)",
+      "checked_on": "2026-12-12"
+    }
+  },
+  {
+    "id": "al_6061_scc_chloride",
+    "material_id": "al_6061_t6",
+    "condition": "corrosion_stress_corrosion_chloride",
+    "what_happened": "Stress corrosion cracking nucleates in aluminium alloy 6061 under sustained tensile stress in sodium chloride solution.",
+    "consequence": "cracking under sustained tension in marine or salted environments; protect surfaces or avoid sustained tensile exposure",
+    "trigger": {
+      "type": "environment_contains",
+      "keywords": ["marine", "salt", "chloride", "seawater", "coastal", "outdoor"]
+    },
+    "source": {
+      "title": "Yang X. et al. 2024, 'Nucleation of stress corrosion cracking in aluminum alloy 6061 in sodium chloride solution'",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11259798",
+      "checked_on": "2026-12-12"
+    }
+  },
+  {
+    "id": "al_6061_fatigue_limit",
+    "material_id": "al_6061_t6",
+    "condition": "fatigue_cyclic_loading",
+    "what_happened": "Rotating-beam (RR Moore) fatigue limit of 6061 is about 97 MPa at 500 million fully reversed cycles, and the source notes real applications need de-rating for loading, gradient and surface finish.",
+    "consequence": "cyclically loaded parts can crack well below yield; design against the de-rated fatigue limit, not the static yield",
+    "trigger": {"type": "always_review"},
+    "source": {
+      "title": "Wikipedia: 6061 aluminium alloy, fatigue limit section (RR Moore, ref [12])",
+      "reference": "https://en.wikipedia.org/wiki/6061_aluminium_alloy",
+      "checked_on": "2026-12-12"
+    }
+  },
+  {
+    "id": "al_7075_scc_chloride",
+    "material_id": "al_7075_t6",
+    "condition": "corrosion_stress_corrosion_chloride",
+    "what_happened": "The susceptibility of aluminium alloy 7075-T6 to stress corrosion cracking increases with chloride ion activity.",
+    "consequence": "cracking under sustained tension in chloride environments; avoid unprotected marine use",
+    "trigger": {
+      "type": "environment_contains",
+      "keywords": ["marine", "salt", "chloride", "seawater", "coastal", "outdoor"]
+    },
+    "source": {
+      "title": "NIST publication 912060: influence of chloride ion activity on SCC susceptibility of aluminium alloys",
+      "reference": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=912060",
+      "checked_on": "2026-12-12"
+    }
+  }
+]

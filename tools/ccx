@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# CalculiX launcher used by app/config.py CCX_PATH.
+# The solver binary and its shared libraries live outside the repo.
+VENDOR_LIB="${ELECTI_VENDOR_LIB:-/home/z/my-project/scripts/vendor/lib}"
+CCX_BIN="${ELECTI_CCX_BIN:-/home/z/my-project/scripts/debs/ccx/x/usr/bin/ccx}"
+export LD_LIBRARY_PATH="$VENDOR_LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$CCX_BIN" "$@"

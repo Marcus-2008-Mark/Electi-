@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fe_1020_cd",
+    "name": "AISI 1020 mild steel (cold drawn)",
+    "density_kg_m3": 7870.0,
+    "youngs_mpa": 200000.0,
+    "poisson": 0.29,
+    "yield_mpa": 294.74,
+    "max_temp_c": null,
+    "price_per_kg": null,
+    "currency": "NGN",
+    "availability": "unknown",
+    "tags": ["steel", "mild_steel", "cold_drawn", "weldable", "corrosion_sensitive"],
+    "sources": [
+      {
+        "title": "AZoM: AISI 1020 Low Carbon/Low Tensile Steel (2012, updated 2019-07-31)",
+        "reference": "https://www.azom.com/article.aspx?ArticleID=6114",
+        "checked_on": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "fe_4130",
+    "name": "AISI 4130 low alloy steel",
+    "density_kg_m3": 7850.0,
+    "youngs_mpa": 190000.0,
+    "poisson": 0.27,
+    "yield_mpa": 460.0,
+    "max_temp_c": null,
+    "price_per_kg": null,
+    "currency": "NGN",
+    "availability": "unknown",
+    "tags": ["steel", "alloy_steel", "condition_unspecified", "weld_caution"],
+    "sources": [
+      {
+        "title": "AZoM: AISI 4130 Alloy Steel UNS G41300 (2012, updated 2019-07-31); yield 460 MPa with no heat-treat condition stated; E 190-210 GPa and Poisson 0.27-0.30 recorded at conservative low end",
+        "reference": "https://www.azom.com/article.aspx?ArticleID=6742",
+        "checked_on": "2026-12-12"
+      },
+      {
+        "title": "Wikipedia: 4130 steel, composition per Central Steel & Wire catalog 2006-2008 p.246; weldability note (pre/post-weld heat treatment needed)",
+        "reference": "https://en.wikipedia.org/wiki/4130_steel",
+        "checked_on": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "al_6061_t6",
+    "name": "Aluminium 6061-T6",
+    "density_kg_m3": 2700.0,
+    "youngs_mpa": 69000.0,
+    "poisson": 0.33,
+    "yield_mpa": 240.0,
+    "max_temp_c": 150.0,
+    "price_per_kg": null,
+    "currency": "NGN",
+    "availability": "unknown",
+    "tags": ["aluminium", "weldable", "scc_chloride_sensitive", "thermal_strength_loss"],
+    "sources": [
+      {
+        "title": "Wikipedia: 6061 aluminium alloy; density 2.70 g/cm3 per ASM Handbook Vol.2; E 69 GPa per Aluminum Standards and Data 2006 Metric SI; T6 yield minimum 240 MPa",
+        "reference": "https://en.wikipedia.org/wiki/6061_aluminium_alloy",
+        "checked_on": "2026-12-12"
+      },
+      {
+        "title": "Czerwinski F., 'Current Trends in Automotive Lightweighting - AA6061 T6/T651 elevated temperature strength loss', Materials 2020, 13, 3441: strength loss begins above 150 C, substantial and permanent above 200 C",
+        "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7435424 (doi 10.3390/ma13153441)",
+        "checked_on": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "al_7075_t6",
+    "name": "Aluminium 7075-T6",
+    "density_kg_m3": 2810.0,
+    "youngs_mpa": 71700.0,
+    "poisson": 0.33,
+    "yield_mpa": 430.0,
+    "max_temp_c": 80.0,
+    "price_per_kg": null,
+    "currency": "NGN",
+    "availability": "unknown",
+    "tags": ["aluminium", "not_weldable", "scc_sensitive", "high_strength"],
+    "sources": [
+      {
+        "title": "Wikipedia: 7075 aluminium alloy; density 2.81 g/cm3, E 71.7 GPa, Poisson 0.33, T6 yield at least 430 MPa (specification floor)",
+        "reference": "https://en.wikipedia.org/wiki/7075_aluminium_alloy",
+        "checked_on": "2026-12-12"
+      },
+      {
+        "title": "Modulus Metal: Aluminum 7075-T6 material data sheet; maximum service temperature 80-100 C, recorded at conservative low end 80 C",
+        "reference": "https://www.modulusmetal.com/aluminum-7075-t6-material-data-sheet",
+        "checked_on": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "ti_6al_4v",
+    "name": "Titanium Ti-6Al-4V (Grade 5)",
+    "density_kg_m3": 4430.0,
+    "youngs_mpa": 110000.0,
+    "poisson": 0.31,
+    "yield_mpa": 786.0,
+    "max_temp_c": 347.0,
+    "price_per_kg": null,
+    "currency": "NGN",
+    "availability": "unknown",
+    "tags": ["titanium", "high_specific_strength", "galling_prone"],
+    "sources": [
+      {
+        "title": "AZoM: Titanium Alloys - Ti6Al4V Grade 5, data credited to Granta Design and The Titanium Information Group; density 4.429-4.512 Mg/m3, E 110-119 GPa, Poisson 0.31-0.37, elastic limit 786-910 MPa, max service temperature 620-690 K; ranges recorded at conservative end; yield_mpa maps to the page's 'elastic limit' row (no yield row exists there)",
+        "reference": "https://www.azom.com/properties.aspx?ArticleID=1547",
+        "checked_on": "2026-12-12"
+      },
+      {
+        "title": "Carpenter Technology Ti 6Al-4V datasheet: recommended for service temperatures up to approximately 350 C (corroborates 620 K lower bound)",
+        "reference": "https://www.carpentertechnology.com/hubfs/7407324/Material%20Saftey%20Data%20Sheets/Ti%206Al-4V.pdf",
+        "checked_on": "2026-12-12"
+      }
+    ]
+  }
+]
