@@ -87,37 +87,59 @@ def _relative_change(previous: float, current: float) -> float:
 
 
 def evaluate(
-    frd_paths: list[Path],
+    frd_paths: list[Path] | dict[str, list[Path]],
     mat: Material,
     checks: list[CheckResult],
 ) -> SimResult:
-    if not frd_paths:
+    if isinstance(frd_paths, dict):
+        cases = {str(key): list(value) for key, value in frd_paths.items()}
+    else:
+        cases = {"": list(frd_paths)}
+    cases = {name: paths for name, paths in cases.items() if paths}
+    if not cases:
         raise DataError("no frd files to evaluate")
-    results = [read_frd(path) for path in frd_paths]
-    disps = [r.max_displacement_mm() for r in results]
-    stresses = [r.max_von_mises_mpa() for r in results]
-    LOG.info(
-        "per-size max disp %s mm, max von Mises %s MPa",
-        [f"{d:.4f}" for d in disps],
-        [f"{s:.3f}" for s in stresses],
-    )
 
     reasons: list[str] = []
-    converged = False
-    if len(results) < 2:
-        reasons.append("fewer than two mesh sizes were solved")
-    else:
-        disp_change = _relative_change(disps[-2], disps[-1])
-        stress_change = _relative_change(stresses[-2], stresses[-1])
-        converged = disp_change < config.CONVERGENCE_TOL and stress_change < config.CONVERGENCE_TOL
-        if not converged:
-            reasons.append(
-                f"not converged: disp changed {disp_change:.3f}, stress changed {stress_change:.3f}"
+    converged = True
+    finals: dict[str, tuple[FrdData, Path]] = {}
+    for name in sorted(cases):
+        paths = cases[name]
+        results = [read_frd(path) for path in paths]
+        disps = [r.max_displacement_mm() for r in results]
+        stresses = [r.max_von_mises_mpa() for r in results]
+        LOG.info(
+            "case %s per-size max disp %s mm, max von Mises %s MPa",
+            name or "single",
+            [f"{d:.4f}" for d in disps],
+            [f"{s:.3f}" for s in stresses],
+        )
+        label = f"{name}: " if name else ""
+        if len(results) < 2:
+            converged = False
+            reasons.append(f"{label}fewer than two mesh sizes were solved")
+        else:
+            disp_change = _relative_change(disps[-2], disps[-1])
+            stress_change = _relative_change(stresses[-2], stresses[-1])
+            case_converged = (
+                disp_change < config.CONVERGENCE_TOL
+                and stress_change < config.CONVERGENCE_TOL
             )
+            converged = converged and case_converged
+            if not case_converged:
+                reasons.append(
+                    f"{label}not converged: disp changed {disp_change:.3f}, "
+                    f"stress changed {stress_change:.3f}"
+                )
+        finals[name] = (results[-1], paths[-1])
 
-    max_vm = stresses[-1]
-    max_disp = disps[-1]
-    final_path = frd_paths[-1]
+    max_disp = max(frd.max_displacement_mm() for frd, _ in finals.values())
+    max_vm = max(frd.max_von_mises_mpa() for frd, _ in finals.values())
+    worst_name, (_, final_path) = max(
+        finals.items(), key=lambda item: item[1][0].max_von_mises_mpa()
+    )
+    if len(finals) > 1:
+        reasons.insert(0, f"worst of {len(finals)} load cases: {worst_name}")
+
     safety_factor: float | None = None
 
     if mat.yield_mpa is None or max_vm is None or max_vm <= 0:
@@ -128,6 +150,11 @@ def evaluate(
     failed_checks = [c.name for c in checks if c.status == "fail"]
     if failed_checks:
         reasons.append("failed checks: " + ", ".join(failed_checks))
+    if safety_factor is not None and safety_factor < config.SAFETY_FACTOR:
+        reasons.append(
+            f"safety factor {safety_factor:.2f} below the required "
+            f"{config.SAFETY_FACTOR:.1f}"
+        )
 
     if not converged or safety_factor is None:
         verdict: Verdict = "not_verified"
