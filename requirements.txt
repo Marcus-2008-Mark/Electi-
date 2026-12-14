@@ -1,0 +1,7 @@
+build123d==0.14.0
+gmsh==4.15.2
+flask>=3.0
+numpy>=2.0
+scipy>=1.14
+sympy>=1.13
+pytest>=8.0
